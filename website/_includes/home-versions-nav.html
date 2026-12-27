@@ -1,0 +1,27 @@
+<nav class="wstg-nav home-versions-nav" aria-label="Versions on This Site">
+  <h2 class="wstg-nav-title">Versions on This Site</h2>
+  <ul class="wstg-nav-list">
+    <li class="wstg-nav-item">
+      <a href="{{ site.baseurl }}/latest/">Latest</a>
+      <span class="home-versions-note">(development version)</span>
+    </li>
+    <li class="wstg-nav-item">
+      <a href="{{ site.baseurl }}/stable/">Stable</a>
+      <span class="home-versions-note">(alias for current release; currently {{ site.data.versions.stable }})</span>
+    </li>
+    {% for ver in site.data.versions.list %}{% if ver.kind != "latest" %}
+    <li class="wstg-nav-item">
+      <a href="{{ site.baseurl }}/{{ ver.path }}/">{{ ver.label }}</a>
+      {% if ver.kind == "stable" %}<span class="home-versions-note">(canonical; prefer for citations)</span>
+      {% elsif ver.legacy_alias %}<span class="home-versions-note">(legacy <code>/{{ ver.legacy_alias }}/</code> redirects here)</span>{% endif %}
+    </li>
+    {% endif %}{% endfor %}
+  </ul>
+  <h2 class="wstg-nav-title">Resources</h2>
+  <ul class="wstg-nav-list">
+    <li class="wstg-nav-item">
+      <a href="{{ site.baseurl }}/downloads/">Past Releases</a>
+      <span class="home-versions-note">(PDF, EPUB, Docx)</span>
+    </li>
+  </ul>
+</nav>
